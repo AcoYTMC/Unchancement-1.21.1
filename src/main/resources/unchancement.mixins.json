@@ -1,22 +1,20 @@
 {
-     "required": true,
-     "package": "net.acoyt.unchancement.mixin",
-     "compatibilityLevel": "JAVA_21",
-     "mixins": [
-          "DirectionBurstComponentMixin",
-          "EnchancementEnchantmentsMixin",
-          "EnchantmentHelperMixin",
-          "EntityMixin",
-          "LivingEntityMixin",
-          "PlayerEntityMixin",
-          "RotationBurstComponentMixin",
-          "TridentItemMixin",
-          "client.DirectionBurstHudElementMixin"
-     ],
-     "client": [
-          "client.GameRendererMixin"
-     ],
-     "injectors": {
-          "defaultRequire": 1
-  }
+    "required": true,
+    "package": "net.acoyt.unchancement.mixin",
+    "plugin": "net.acoyt.unchancement.impl.util.ModMixinPlugin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "DirectionBurstComponentMixin",
+        "EnchantmentHelperMixin",
+        "EntityMixin",
+        "RotationBurstComponentMixin",
+        "client.DirectionBurstHudElementMixin",
+        "compat.spears.ApplyExhaustionMixin"
+    ],
+    "client": [
+        "client.GameRendererMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
 }

@@ -15,6 +15,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/**
+ * @author AcoYT
+ */
 @Mixin(value = RotationBurstComponent.class, remap = false)
 public abstract class RotationBurstComponentMixin {
     @Unique private static final int DEFAULT_DASH_COOLDOWN = 20;
@@ -26,27 +29,27 @@ public abstract class RotationBurstComponentMixin {
     @Shadow public abstract void setCooldown(int cooldown);
 
     @Inject(method = "canUse", at = @At("HEAD"), cancellable = true)
-    public void unchangement$canUse(CallbackInfoReturnable<Boolean> cir) {
+    public void unchancement$canUse(CallbackInfoReturnable<Boolean> cir) {
         cir.cancel();
-        cir.setReturnValue(cooldown == 0 && !obj.isOnGround() && EnchancementUtil.isGroundedOrAirborne(obj));
+        cir.setReturnValue(this.cooldown == 0 && !this.obj.isOnGround() && EnchancementUtil.isGroundedOrAirborne(this.obj));
     }
 
     @Inject(method = "use", at = @At("HEAD"), cancellable = true)
-    public void unchangement$use(CallbackInfo ci) {
+    public void unchancement$use(CallbackInfo ci) {
         ci.cancel();
-        obj.playSound(ModSoundEvents.ENTITY_GENERIC_DASH, 1, 1);
+        this.obj.playSound(ModSoundEvents.ENTITY_GENERIC_DASH, 1, 1);
         Vec3d velocity = obj.getRotationVector().normalize().multiply(1.1);
-        obj.setVelocity(velocity.getX(), velocity.getY(), velocity.getZ());
-        obj.fallDistance = 0;
-        setCooldown(DEFAULT_DASH_COOLDOWN);
-        shouldRefresh = false;
-        wavedashTicks = 3;
+        this.obj.setVelocity(velocity.getX(), velocity.getY(), velocity.getZ());
+        this.obj.fallDistance = 0;
+        this.setCooldown(DEFAULT_DASH_COOLDOWN);
+        this.shouldRefresh = false;
+        this.wavedashTicks = 3;
     }
 
     @Inject(method = "reset", at = @At("HEAD"), cancellable = true)
-    public void unchangement$reset(CallbackInfo ci) {
+    public void unchancement$reset(CallbackInfo ci) {
         ci.cancel();
-        setCooldown(DEFAULT_DASH_COOLDOWN);
-        shouldRefresh = false;
+        this.setCooldown(DEFAULT_DASH_COOLDOWN);
+        this.shouldRefresh = false;
     }
 }

@@ -1,5 +1,5 @@
 plugins {
-	id 'fabric-loom' version "1.10-SNAPSHOT"
+    id 'fabric-loom' version "${loom_version}"
 	id 'maven-publish'
 }
 
@@ -53,15 +53,23 @@ dependencies {
     // MixinSquared
     include(implementation(annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-fabric:${project.mixinsquared_version}")))
 
-	// Config
-	modApi ("com.terraformersmc:modmenu:${project.modmenu_version}")
-	modImplementation include("maven.modrinth:midnightlib:${project.midnightlib_version}")
+    // Libraries
+    modImplementation "maven.modrinth:acornlib:${project.acornlib_version}"
 
-	// Enchancement Compat (Good lord there's a lot)
+    // Trinkets
+    modImplementation "dev.emi:trinkets:${project.trinkets_version}"
+
+    // Config
+    modApi ("com.terraformersmc:modmenu:${project.modmenu_version}")
+    modImplementation ("maven.modrinth:midnightlib:${project.midnightlib_version}")
+
+	// Enchancement Compat
 	modImplementation ("moriyashiine:enchancement:${project.enchancement_version}")
 	modImplementation include("org.ladysnake.cardinal-components-api:cardinal-components-base:${project.cca_version}")
 	modImplementation include("org.ladysnake.cardinal-components-api:cardinal-components-entity:${project.cca_version}")
 	modImplementation include("org.ladysnake.cardinal-components-api:cardinal-components-world:${project.cca_version}")
+
+    modImplementation "maven.modrinth:backported-spears:${project.spears_version}"
 }
 
 processResources {

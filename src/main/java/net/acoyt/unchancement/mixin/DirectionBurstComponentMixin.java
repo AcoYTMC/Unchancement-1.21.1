@@ -12,6 +12,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/**
+ * @author AcoYT
+ */
 @Mixin(value = DirectionBurstComponent.class, remap = false)
 public abstract class DirectionBurstComponentMixin {
     @Unique private static final int DEFAULT_STRAFE_COOLDOWN = 20;
@@ -24,25 +27,25 @@ public abstract class DirectionBurstComponentMixin {
     @Shadow private boolean shouldRefresh;
 
     @Inject(method = "canUse", at = @At("HEAD"), cancellable = true)
-    public void unchangement$canUse(CallbackInfoReturnable<Boolean> cir) {
+    public void unchancement$canUse(CallbackInfoReturnable<Boolean> cir) {
         cir.cancel();
-        cir.setReturnValue(cooldown == 0 && !obj.isSpectator());
+        cir.setReturnValue(this.cooldown == 0 && !this.obj.isSpectator());
     }
 
     @Inject(method = "use", at = @At("HEAD"), cancellable = true)
-    public void unchangement$use(double velocityX, double velocityZ, CallbackInfo ci) {
+    public void unchancement$use(double velocityX, double velocityZ, CallbackInfo ci) {
         ci.cancel();
         double strength = 1.35;
-        obj.addVelocity(velocityX * strength, 0, velocityZ * strength);
-        obj.playSound(ModSoundEvents.ENTITY_GENERIC_STRAFE, 1, 1);
-        obj.setSneaking(false);
-        setCooldown(DEFAULT_STRAFE_COOLDOWN);
+        this.obj.addVelocity(velocityX * strength, 0, velocityZ * strength);
+        this.obj.playSound(ModSoundEvents.ENTITY_GENERIC_STRAFE, 1, 1);
+        this.obj.setSneaking(false);
+        this.setCooldown(DEFAULT_STRAFE_COOLDOWN);
     }
 
     @Inject(method = "reset", at = @At("HEAD"), cancellable = true)
-    public void unchangement$reset(CallbackInfo ci) {
+    public void unchancement$reset(CallbackInfo ci) {
         ci.cancel();
-        setCooldown(DEFAULT_STRAFE_COOLDOWN);
-        shouldRefresh = true;
+        this.setCooldown(DEFAULT_STRAFE_COOLDOWN);
+        this.shouldRefresh = true;
     }
 }

@@ -1,5 +1,7 @@
 package net.acoyt.unchancement.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import moriyashiine.enchancement.common.component.entity.DirectionBurstComponent;
 import moriyashiine.enchancement.common.init.ModSoundEvents;
 import net.minecraft.entity.player.PlayerEntity;
@@ -7,10 +9,6 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * @author AcoYT
@@ -26,15 +24,13 @@ public abstract class DirectionBurstComponentMixin {
 
     @Shadow private boolean shouldRefresh;
 
-    @Inject(method = "canUse", at = @At("HEAD"), cancellable = true)
-    public void unchancement$canUse(CallbackInfoReturnable<Boolean> cir) {
-        cir.cancel();
-        cir.setReturnValue(this.cooldown == 0 && !this.obj.isSpectator());
+    @WrapMethod(method = "canUse")
+    public boolean unchancement$canUse(Operation<Boolean> original) {
+        return this.cooldown == 0 && !this.obj.isSpectator();
     }
 
-    @Inject(method = "use", at = @At("HEAD"), cancellable = true)
-    public void unchancement$use(double velocityX, double velocityZ, CallbackInfo ci) {
-        ci.cancel();
+    @WrapMethod(method = "use")
+    public void unchancement$use(double velocityX, double velocityZ, Operation<Void> original) {
         double strength = 1.35;
         this.obj.addVelocity(velocityX * strength, 0, velocityZ * strength);
         this.obj.playSound(ModSoundEvents.ENTITY_GENERIC_STRAFE, 1, 1);
@@ -42,9 +38,8 @@ public abstract class DirectionBurstComponentMixin {
         this.setCooldown(DEFAULT_STRAFE_COOLDOWN);
     }
 
-    @Inject(method = "reset", at = @At("HEAD"), cancellable = true)
-    public void unchancement$reset(CallbackInfo ci) {
-        ci.cancel();
+    @WrapMethod(method = "reset")
+    public void unchancement$reset(Operation<Void> original) {
         this.setCooldown(DEFAULT_STRAFE_COOLDOWN);
         this.shouldRefresh = true;
     }

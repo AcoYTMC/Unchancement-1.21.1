@@ -13,6 +13,12 @@
     "entrypoints": {
         "main": [
             "net.acoyt.unchancement.impl.Unchancement"
+        ],
+        "client": [
+            "net.acoyt.unchancement.impl.UnchancementClient"
+        ],
+        "cardinal-components": [
+            "net.acoyt.unchancement.impl.Unchancement"
         ]
     },
     "mixins": [
@@ -24,5 +30,10 @@
         "java": ">=21",
         "fabric-api": "*",
         "enchancement": "*"
+    },
+    "custom": {
+        "cardinal-components": [
+            "unchancement:glide"
+        ]
     }
 }

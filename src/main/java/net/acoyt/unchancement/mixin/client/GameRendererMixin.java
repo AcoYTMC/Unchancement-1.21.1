@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
  * Modified by AcoYT
  */
 @Mixin(GameRenderer.class)
-public class GameRendererMixin {
+public abstract class GameRendererMixin {
     @Shadow @Final MinecraftClient client;
     @Unique private boolean enchancement$validBlock = false;
     @Unique private boolean enchancement$validEntity = false;

@@ -4,9 +4,12 @@
     "plugin": "net.acoyt.unchancement.impl.util.ModMixinPlugin",
     "compatibilityLevel": "JAVA_21",
     "mixins": [
+        "AirJumpComponentMixin",
         "DirectionBurstComponentMixin",
         "EnchantmentHelperMixin",
         "EntityMixin",
+        "LivingEntityMixin",
+        "MaceItemMixin",
         "RotationBurstComponentMixin",
         "client.DirectionBurstHudElementMixin",
         "compat.spears.ApplyExhaustionMixin"

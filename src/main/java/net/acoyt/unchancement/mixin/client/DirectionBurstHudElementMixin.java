@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * @author AcoYT
  */
 @Mixin(value = DirectionBurstRenderEvent.class, remap = false)
-public class DirectionBurstHudElementMixin {
+public abstract class DirectionBurstHudElementMixin {
     @Inject(method = "onHudRender", at = @At("HEAD"), cancellable = true)
     public void unchancement$noRender(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
         ci.cancel();
